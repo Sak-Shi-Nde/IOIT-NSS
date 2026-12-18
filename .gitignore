@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Local SQLite database and runtime data
+data/
+*.db
+*.db-journal
+*.sqlite
+
+# Environment and secrets
+.env
+.env.*
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# Private copyright & dossier documents
+COPYRIGHT_SUBMISSION_DOCUMENT.md
+SMART_NSS_COPYRIGHT_REGISTRATION_DOSSIER.md

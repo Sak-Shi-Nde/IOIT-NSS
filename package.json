@@ -1,0 +1,20 @@
+{
+  "name": "smart-nss-management-system",
+  "version": "1.0.0",
+  "description": "NSS (National Service Scheme) Management System MVP for college administrators and student volunteers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "test": "node --test test/test_suite.js"
+  },
+  "keywords": [
+    "nss",
+    "volunteer-management",
+    "service-scheme",
+    "attendance-tracking",
+    "college-admin"
+  ],
+  "author": "Smart NSS",
+  "license": "MIT"
+}

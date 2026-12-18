@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  nss-portal:
+    build: .
+    container_name: smart_nss_app
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

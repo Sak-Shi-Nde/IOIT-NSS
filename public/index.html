@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NSS Management System | National Service Scheme Portal</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nss: {
+              navy: '#0b2545',
+              navyDark: '#07192f',
+              navyLight: '#133e87',
+              blue: '#1e3a8a',
+              gold: '#f59e0b',
+              goldDark: '#d97706',
+              red: '#dc2626'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS for theme & printable certificate -->
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 flex flex-col antialiased selection:bg-blue-900 selection:text-white pb-20 md:pb-10">
+
+  <!-- ================= NATIONAL TRICOLOR INSTITUTIONAL RIBBON ================= -->
+  <div class="tricolor-ribbon"></div>
+
+  <!-- ================= TOP FLOATING PILL NAVBAR (MATCHING IITG EXACTLY) ================= -->
+  <div class="sticky top-2 sm:top-3 z-50 px-2 sm:px-6 max-w-7xl mx-auto w-full">
+    <header class="iitg-pill-navbar px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between">
+      
+      <!-- Brand Logo & Unit Title -->
+      <div class="flex items-center space-x-2.5 cursor-pointer group" onclick="App.navigateTo('home')" title="NSS, AISSMS IOIT">
+        <img src="/images/nss_logo.svg" alt="NSS Logo" class="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow-xs flex-shrink-0 group-hover:scale-105 transition-transform">
+        <div class="flex items-center space-x-1.5">
+          <span class="text-[#0A3981] font-black text-sm sm:text-lg lg:text-xl tracking-tight uppercase font-sans">NSS, AISSMS IOIT</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs matching Screenshots 1-5 -->
+      <nav id="desktop-pill-nav" class="hidden md:flex items-center space-x-1 lg:space-x-2 xl:space-x-3">
+        <button onclick="App.navigateTo('home')" id="pill-nav-home" class="iitg-nav-item active">
+          <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          <span>HOME</span>
+        </button>
+
+        <button onclick="App.navigateTo('objectives')" id="pill-nav-objectives" class="iitg-nav-item">
+          <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span>OBJECTIVES</span>
+        </button>
+
+        <button onclick="App.navigateTo('events')" id="pill-nav-events" class="iitg-nav-item">
+          <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+          <span>EVENTS</span>
+        </button>
+
+        <button onclick="App.navigateTo('activities')" id="pill-nav-activities" class="iitg-nav-item">
+          <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+          <span>ACTIVITIES</span>
+        </button>
+
+        <button onclick="App.navigateTo('team')" id="pill-nav-team" class="iitg-nav-item">
+          <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          <span>TEAM</span>
+        </button>
+
+        <button onclick="App.navigateTo('my-hours')" id="pill-nav-my-hours" class="iitg-nav-item border border-blue-200 bg-blue-50/70 hover:bg-blue-100">
+          <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span>MY HOURS</span>
+        </button>
+      </nav>
+
+      <!-- Right Side: User Persona Switcher & College Details -->
+      <div class="flex items-center space-x-2">
+        <button onclick="App.openCollegeDetailsModal()" class="hidden xl:flex items-center space-x-1 text-slate-500 hover:text-blue-900 text-xs font-semibold px-2.5 py-1.5 rounded-full hover:bg-slate-100 transition" title="About AISSMS IOIT NSS Unit">
+          <span>🏛️</span>
+          <span>About Unit</span>
+        </button>
+
+        <!-- In-App Notification Bell -->
+        <div class="relative">
+          <button id="notif-bell-btn" onclick="App.toggleNotifDropdown()" class="relative p-2 rounded-full text-slate-600 hover:text-blue-900 hover:bg-slate-100 transition" title="Notifications">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+            </svg>
+            <span id="notif-badge" class="hidden absolute top-1 right-1 w-4 h-4 bg-red-600 text-white rounded-full text-[10px] font-black flex items-center justify-center animate-pulse shadow-xs">0</span>
+          </button>
+
+          <!-- Notification Dropdown Panel -->
+          <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 py-2 z-50 text-slate-800 animate-in fade-in zoom-in-95 duration-150">
+            <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="text-xs font-bold text-slate-900 uppercase tracking-wide">Notifications</span>
+                <span id="notif-unread-tag" class="text-[10px] bg-blue-100 text-blue-900 font-bold px-2 py-0.5 rounded-full">0 new</span>
+              </div>
+              <button onclick="App.markAllNotificationsRead()" class="text-[11px] font-semibold text-blue-800 hover:underline">
+                Mark all read
+              </button>
+            </div>
+            <div id="notif-list" class="max-h-80 overflow-y-auto divide-y divide-slate-100 text-xs">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <button id="persona-btn" onclick="App.togglePersonaDropdown()" class="flex items-center space-x-1.5 sm:space-x-2 bg-slate-50 hover:bg-slate-100 text-slate-800 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-slate-200 transition text-xs font-semibold shadow-2xs">
+            <div id="current-user-avatar" class="w-6 h-6 rounded-full bg-[#0A3981] text-white font-black flex items-center justify-center text-[10px] shadow-xs">
+              SK
+            </div>
+            <span id="current-user-name" class="font-bold text-slate-700 hidden sm:inline text-xs">Mr. Sachin Kokane</span>
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+
+          <!-- Dropdown Menu for Switch Persona / Real Login -->
+          <div id="persona-dropdown" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 py-2 z-50 text-slate-800 animate-in fade-in zoom-in-95 duration-150">
+            <div class="px-4 py-2 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">AISSMS IOIT NSS Accounts</p>
+                <p class="text-xs text-slate-700 font-semibold">Switch account or login</p>
+              </div>
+              <button onclick="App.openAuthModal('login')" class="text-xs font-bold text-nss-navy hover:text-blue-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-sm transition">
+                Sign In / Register
+              </button>
+            </div>
+
+            <!-- Admin Option: Mr. Sachin Kokane -->
+            <div class="p-2 border-b border-slate-100">
+              <p class="text-[10px] font-bold text-blue-900 uppercase px-2 mb-1">NSS Leadership</p>
+              <button onclick="App.switchUser(1)" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-blue-50 text-left transition group">
+                <div class="flex items-center space-x-2.5">
+                  <span class="w-8 h-8 rounded-full bg-[#0A3981] text-white font-bold flex items-center justify-center text-xs shadow-sm">SK</span>
+                  <div>
+                    <div class="text-xs font-bold text-slate-800 group-hover:text-blue-900">Mr. Sachin Kokane</div>
+                    <div class="text-[11px] text-slate-500">NSS Program Officer • Full Admin Access</div>
+                  </div>
+                </div>
+                <span class="text-[10px] bg-blue-100 text-blue-800 font-semibold px-2 py-0.5 rounded-full">Officer</span>
+              </button>
+            </div>
+
+            <!-- Student Volunteer Options -->
+            <div class="p-2" id="dropdown-students-list">
+              <p class="text-[10px] font-bold text-emerald-800 uppercase px-2 mb-1">Enrolled Volunteers (120h Target)</p>
+              
+              <button onclick="App.switchUser(3)" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-emerald-50 text-left transition group">
+                <div class="flex items-center space-x-2.5">
+                  <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-xs">TD</span>
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">Tanvi Deshpande</div>
+                    <div class="text-[11px] text-slate-500">Information Tech • 3rd Year</div>
+                  </div>
+                </div>
+                <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">122h (101%)</span>
+              </button>
+
+              <button onclick="App.switchUser(2)" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-blue-50 text-left transition group">
+                <div class="flex items-center space-x-2.5">
+                  <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-xs">AP</span>
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">Aditya Patil</div>
+                    <div class="text-[11px] text-slate-500">Computer Engg • 3rd Year</div>
+                  </div>
+                </div>
+                <span class="text-[10px] bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded-full">88h (73%)</span>
+              </button>
+
+              <button onclick="App.switchUser(4)" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-amber-50 text-left transition group">
+                <div class="flex items-center space-x-2.5">
+                  <span class="w-8 h-8 rounded-full bg-amber-600 text-white font-bold flex items-center justify-center text-xs">PK</span>
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">Pranav Kulkarni</div>
+                    <div class="text-[11px] text-slate-500">AI & Data Science • 2nd Year</div>
+                  </div>
+                </div>
+                <span class="text-[10px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">42h (35%)</span>
+              </button>
+            </div>
+
+            <!-- Student Sign-Up & Clean Reset -->
+            <div class="p-2 border-t border-slate-100 bg-slate-50 rounded-b-2xl flex justify-between items-center px-3">
+              <button onclick="App.openAuthModal('register')" class="text-[11px] font-bold text-emerald-700 hover:underline">
+                + New Student Sign-Up
+              </button>
+              <button onclick="App.resetDemoData()" class="text-[11px] font-medium text-slate-500 hover:text-nss-navy underline">
+                Reset Data
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Log Hours Shortcut Button (Visible for students) -->
+        <button id="btn-quick-log" onclick="App.openLogHoursModal()" class="hidden bg-[#4CAF50] hover:bg-green-700 text-white font-bold px-3 py-1.5 rounded-full text-xs shadow-xs transition flex items-center space-x-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+          </svg>
+          <span>Log</span>
+        </button>
+      </div>
+
+    </header>
+  </div>
+
+  <!-- ================= STRUCTURED CONTEXT & STATUS BAR ================= -->
+  <div id="role-context-banner" class="bg-white border-b border-slate-200/80 px-4 py-2.5 sm:px-6 lg:px-8 shadow-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center space-x-1.5 bg-slate-100 text-slate-700 font-bold px-2.5 py-1 rounded-md text-[11px] border border-slate-200">
+          <span>📅</span>
+          <span>AY 2025–26</span>
+        </span>
+        <span class="inline-flex items-center space-x-1.5 bg-blue-50 text-blue-900 font-semibold px-2.5 py-1 rounded-md text-[11px] border border-blue-200">
+          <span>🏛️</span>
+          <span>AISSMS IOIT • NSS Unit A-01</span>
+        </span>
+        <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="role-indicator-text" class="text-[11px] font-bold text-emerald-800">
+            NSS Program Officer Portal
+          </span>
+        </div>
+      </div>
+
+      <div id="role-context-extra" class="flex items-center space-x-2">
+        <!-- Will display annual requirement status for student or quick stats for admin -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT CONTAINER ================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+    
+    <!-- Toast notification alert -->
+    <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+    <!-- ================= VIEW 0: IITG-STYLE SHOWCASE & HOME ================= -->
+    <section id="view-home" class="hidden space-y-12">
+      
+      <!-- Hero Carousel matching Screenshot 1 -->
+      <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200 text-white min-h-[460px] sm:min-h-[520px] flex items-center justify-center bg-slate-900 group">
+        <!-- Background Image with Dark Vignette Overlay -->
+        <div id="hero-bg-slide" class="absolute inset-0 bg-cover bg-center transition-all duration-700 transform" style="background-image: url('/images/hero_volunteers.jpg'); filter: brightness(0.62);"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/60 pointer-events-none"></div>
+
+        <!-- Centered Content matching Screenshot 1 -->
+        <div class="relative z-10 max-w-4xl mx-auto px-6 py-12 text-center space-y-4">
+          <h1 id="hero-title-1" class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white uppercase drop-shadow-md font-sans">
+            VOLUNTEER WITH US
+          </h1>
+          <h2 id="hero-title-2" class="text-2xl sm:text-4xl lg:text-5xl font-black text-[#4CAF50] uppercase tracking-wide drop-shadow-sm font-sans">
+            MAKE A DIFFERENCE
+          </h2>
+          <p id="hero-subtitle" class="text-xs sm:text-base text-slate-200 max-w-2xl mx-auto font-medium leading-relaxed drop-shadow-sm">
+            We invite all interested Faculty Members, Officers, Staff Members and Students to join NSS Cell as a Volunteer. Join here!
+          </p>
+          <div class="pt-3">
+            <button onclick="App.openAuthModal('register')" class="bg-[#4CAF50] hover:bg-[#43A047] text-white font-extrabold text-sm sm:text-base px-8 py-3 rounded-lg shadow-xl hover:shadow-2xl transition transform hover:-translate-y-0.5">
+              Join Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Carousel Chevrons matching Screenshot 1 -->
+        <button onclick="App.prevHeroSlide()" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-blue-600/40 hover:bg-blue-600/70 backdrop-blur-sm text-white flex items-center justify-center transition border border-white/20 z-20">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <button onclick="App.nextHeroSlide()" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-blue-600/40 hover:bg-blue-600/70 backdrop-blur-sm text-white flex items-center justify-center transition border border-white/20 z-20">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+
+        <!-- Carousel Pagination Dots matching Screenshot 1 -->
+        <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center space-x-2 z-20">
+          <span id="hero-dot-0" class="w-2.5 h-2.5 rounded-full bg-slate-400/80 transition-all cursor-pointer" onclick="App.setHeroSlide(0)"></span>
+          <span id="hero-dot-1" class="w-2.5 h-2.5 rounded-full bg-slate-400/80 transition-all cursor-pointer" onclick="App.setHeroSlide(1)"></span>
+          <span id="hero-dot-2" class="w-8 h-2.5 rounded-full bg-blue-500 shadow-sm transition-all cursor-pointer" onclick="App.setHeroSlide(2)"></span>
+        </div>
+      </div>
+
+      <!-- Objectives Section Preview matching Screenshot 2 -->
+      <div class="space-y-4 pt-2">
+        <div class="text-center">
+          <h2 class="iitg-heading">Objectives</h2>
+          <div class="iitg-green-bar"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col text-center">
+            <img src="/images/obj_volunteerism.jpg" alt="Promote Volunteerism" class="w-full h-48 sm:h-52 object-cover">
+            <div class="p-5 flex-grow flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-[#0A3981]">Promote Volunteerism</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                  Encourage students to engage in selfless community service.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col text-center">
+            <img src="/images/obj_leadership.jpg" alt="Develop Leadership Skills" class="w-full h-48 sm:h-52 object-cover">
+            <div class="p-5 flex-grow flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-[#0A3981]">Develop Leadership Skills</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                  Foster leadership, teamwork, and organizational abilities through social projects.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col text-center">
+            <img src="/images/obj_awareness.jpg" alt="Social Awareness" class="w-full h-48 sm:h-52 object-cover">
+            <div class="p-5 flex-grow flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-[#0A3981]">Social Awareness</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                  Enhance awareness about societal challenges and empower students to address them.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col text-center">
+            <img src="/images/obj_integration.jpg" alt="National Integration" class="w-full h-48 sm:h-52 object-cover">
+            <div class="p-5 flex-grow flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-[#0A3981]">National Integration</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                  Promote unity and understanding among diverse groups.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- IITG Style Key Impact Statistics Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4">
+        <div class="nss-card p-5 text-center hover:-translate-y-1 transition duration-200 border-t-4 border-blue-900">
+          <div id="home-stat-volunteers" class="text-2xl sm:text-4xl font-black text-nss-navy tracking-tight">150+</div>
+          <div class="text-xs font-bold text-slate-800 uppercase tracking-wider mt-1">Enrolled Volunteers</div>
+          <p class="text-[11px] text-slate-500 mt-0.5">Across 6 engineering branches</p>
+        </div>
+
+        <div class="nss-card p-5 text-center hover:-translate-y-1 transition duration-200 border-t-4 border-emerald-600">
+          <div id="home-stat-hours" class="text-2xl sm:text-4xl font-black text-emerald-700 tracking-tight">636+</div>
+          <div class="text-xs font-bold text-slate-800 uppercase tracking-wider mt-1">Service Hours Verified</div>
+          <p class="text-[11px] text-slate-500 mt-0.5">Fulfilling 120h statutory rule</p>
+        </div>
+
+        <div class="nss-card p-5 text-center hover:-translate-y-1 transition duration-200 border-t-4 border-amber-500">
+          <div class="text-2xl sm:text-4xl font-black text-amber-700 tracking-tight">1</div>
+          <div class="text-xs font-bold text-slate-800 uppercase tracking-wider mt-1">Adopted Village</div>
+          <p class="text-[11px] text-slate-500 mt-0.5">Special 7-Day Annual Rural Camp</p>
+        </div>
+
+        <div class="nss-card p-5 text-center hover:-translate-y-1 transition duration-200 border-t-4 border-red-600">
+          <div class="text-2xl sm:text-4xl font-black text-red-600 tracking-tight">350+</div>
+          <div class="text-xs font-bold text-slate-800 uppercase tracking-wider mt-1">Blood Units Donated</div>
+          <p class="text-[11px] text-slate-500 mt-0.5">To Sassoon General Hospital Pune</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= VIEW: DEDICATED OBJECTIVES (SCREENSHOT 2) ================= -->
+    <section id="view-objectives" class="hidden space-y-8">
+      <div class="text-center">
+        <h2 class="iitg-heading">Objectives</h2>
+        <div class="iitg-green-bar"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+        
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col text-center">
+          <img src="/images/obj_volunteerism.jpg" alt="Promote Volunteerism" class="w-full h-52 object-cover">
+          <div class="p-6 flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-[#0A3981]">Promote Volunteerism</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                Encourage students to engage in selfless community service.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col text-center">
+          <img src="/images/obj_leadership.jpg" alt="Develop Leadership Skills" class="w-full h-52 object-cover">
+          <div class="p-6 flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-[#0A3981]">Develop Leadership Skills</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                Foster leadership, teamwork, and organizational abilities through social projects.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col text-center">
+          <img src="/images/obj_awareness.jpg" alt="Social Awareness" class="w-full h-52 object-cover">
+          <div class="p-6 flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-[#0A3981]">Social Awareness</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                Enhance awareness about societal challenges and empower students to address them.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col text-center">
+          <img src="/images/obj_integration.jpg" alt="National Integration" class="w-full h-52 object-cover">
+          <div class="p-6 flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-[#0A3981]">National Integration</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                Promote unity and understanding among diverse groups.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW: DEDICATED ACTIVITIES (SCREENSHOT 4) ================= -->
+    <section id="view-activities" class="hidden space-y-8">
+      <div class="text-center">
+        <h2 class="iitg-heading">Activities</h2>
+        <div class="iitg-green-bar"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Activity Card 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition group">
+          <div class="relative h-52 overflow-hidden">
+            <img src="/images/act_environment.jpg" alt="World Environment Day" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <div class="iitg-activity-pill">
+              <span>🏷️</span><span>Awareness</span>
+            </div>
+          </div>
+          <div class="p-5 space-y-2">
+            <h3 class="text-base sm:text-lg font-bold text-[#0A3981]">World Environment Day</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              NSS AISSMS IOIT celebrated World Environment Day with a tree plantation drive and environmental awareness program across Pune.
+            </p>
+          </div>
+        </div>
+
+        <!-- Activity Card 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition group">
+          <div class="relative h-52 overflow-hidden">
+            <img src="/images/act_teaching.jpg" alt="Digital Literacy & Teaching Drive" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <div class="iitg-activity-pill">
+              <span>🏷️</span><span>Teaching</span>
+            </div>
+          </div>
+          <div class="p-5 space-y-2">
+            <h3 class="text-base sm:text-lg font-bold text-[#0A3981]">Digital Literacy & Teaching Drive</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Successfully conducted weekly math, science, and scratch coding workshops for school children at Chowki Gate Pune municipal schools.
+            </p>
+          </div>
+        </div>
+
+        <!-- Activity Card 3 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition group">
+          <div class="relative h-52 overflow-hidden">
+            <img src="/images/act_felicitation.jpg" alt="Felicitation Program" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <div class="iitg-activity-pill">
+              <span>🏷️</span><span>Welfare</span>
+            </div>
+          </div>
+          <div class="p-5 space-y-2">
+            <h3 class="text-base sm:text-lg font-bold text-[#0A3981]">Felicitation Program: NSS Achievers</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Annual felicitation ceremony honoring exceptional NSS student volunteers and female community achievers from AISSMS IOIT Pune.
+            </p>
+          </div>
+        </div>
+
+        <!-- Activity Card 4 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition group">
+          <div class="relative h-52 overflow-hidden">
+            <img src="/images/act_blood.jpg" alt="Mega Blood Donation Camp" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <div class="iitg-activity-pill">
+              <span>🏷️</span><span>Health</span>
+            </div>
+          </div>
+          <div class="p-5 space-y-2">
+            <h3 class="text-base sm:text-lg font-bold text-[#0A3981]">Mega Blood Donation Drive</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Collected over 350+ units of whole blood with Sassoon General Hospital Blood Bank, engaging 50+ student volunteers in registration & care.
+            </p>
+          </div>
+        </div>
+
+        <!-- Activity Card 5 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition group">
+          <div class="relative h-52 overflow-hidden">
+            <img src="/images/event_cleanliness.jpg" alt="Swachh Wari Palkhi Cleanliness" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <div class="iitg-activity-pill">
+              <span>🏷️</span><span>Sanitation</span>
+            </div>
+          </div>
+          <div class="p-5 space-y-2">
+            <h3 class="text-base sm:text-lg font-bold text-[#0A3981]">Swachh Wari Sanitation Drive</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Volunteers managed plastic waste collection and public hygiene awareness along the sacred Pandharpur Wari pilgrimage route in Pune.
+            </p>
+          </div>
+        </div>
+
+        <!-- Activity Card 6 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition group">
+          <div class="relative h-52 overflow-hidden">
+            <img src="/images/obj_awareness.jpg" alt="7-Day Special Winter Camp" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <div class="iitg-activity-pill">
+              <span>🏷️</span><span>Rural</span>
+            </div>
+          </div>
+          <div class="p-5 space-y-2">
+            <h3 class="text-base sm:text-lg font-bold text-[#0A3981]">7-Day Special Winter Camp</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Volunteers stayed at adopted rural village, constructing stone Vanrai check dams for water conservation and leading socio-economic surveys.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW 0B: WINGS / DOMAINS ================= -->
+    <section id="view-wings" class="hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-nss-navy">NSS Service Wings & Focus Domains</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Structured branches through which AISSMS IOIT volunteers render community service.</p>
+        </div>
+        <button onclick="App.navigateTo('dashboard')" class="text-xs font-bold bg-nss-navy text-white px-3.5 py-2 rounded-xl transition">
+          Go to Dashboard →
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Wing 1 -->
+        <div class="nss-card nss-accent-blue p-6 space-y-4">
+          <div class="flex items-center space-x-3">
+            <span class="text-3xl">📚</span>
+            <div>
+              <h3 class="font-black text-lg text-slate-900">Education & Digital Literacy Wing</h3>
+              <p class="text-xs text-blue-900 font-semibold">Student Lead: Tanvi Deshpande (IT)</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Focused on bridging educational gaps for children in Pune municipal schools (PMC) and adopted rural hamlets. Activities include regular weekend math & science tutoring, basic computer literacy workshops, book donation drives, and career awareness sessions for high school students.
+          </p>
+          <div class="bg-blue-50 p-3 rounded-xl border border-blue-100 text-xs text-blue-950 space-y-1">
+            <div class="font-bold text-blue-900 text-[11px] uppercase">Key Annual Initiatives:</div>
+            <div>• "Gyan Ganga" Notebook & Stationery Drive across Pune</div>
+            <div>• Scratch & Python Coding Bootcamps for School Children</div>
+            <div>• Science Exhibition Demonstrations at Chowki Gate Schools</div>
+          </div>
+        </div>
+
+        <!-- Wing 2 -->
+        <div class="nss-card nss-accent-emerald p-6 space-y-4">
+          <div class="flex items-center space-x-3">
+            <span class="text-3xl">🌿</span>
+            <div>
+              <h3 class="font-black text-lg text-slate-900">Environmental Conservation & Swachhta Wing</h3>
+              <p class="text-xs text-emerald-800 font-semibold">Student Lead: Aditya Patil (CS)</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Active stewardship of the local ecosystem in Pune. Volunteers lead large-scale cleanliness drives during the annual Pandharpur Wari pilgrimage, ecological restoration along the Mula-Mutha riverbanks, e-waste collection drives on campus, and tree plantations on Sinhagad hills.
+          </p>
+          <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-100 text-xs text-emerald-950 space-y-1">
+            <div class="font-bold text-emerald-900 text-[11px] uppercase">Key Annual Initiatives:</div>
+            <div>• "Swachh Wari - Swasth Wari" Sanitation Drive (15+ tons waste managed)</div>
+            <div>• Mula-Mutha Riverbank Cleanup at Sangam Ghat</div>
+            <div>• Sinhagad Valley Green Mission (500+ indigenous trees planted)</div>
+          </div>
+        </div>
+
+        <!-- Wing 3 -->
+        <div class="nss-card nss-accent-red p-6 space-y-4">
+          <div class="flex items-center space-x-3">
+            <span class="text-3xl">🩸</span>
+            <div>
+              <h3 class="font-black text-lg text-slate-900">Health, Hygiene & Blood Donation Wing</h3>
+              <p class="text-xs text-red-800 font-semibold">Faculty Mentor: Mr. Sachin Kokane</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Direct public health welfare initiatives. The cell organizes bi-annual blood donation camps in association with Sassoon General Hospital Blood Bank, organ donation pledge drives, community hygiene workshops for women, and free eye/dental health screening camps.
+          </p>
+          <div class="bg-red-50 p-3 rounded-xl border border-red-100 text-xs text-red-950 space-y-1">
+            <div class="font-bold text-red-900 text-[11px] uppercase">Key Annual Initiatives:</div>
+            <div>• Mega Blood Donation Drive (Over 350 Units collected annually)</div>
+            <div>• Village Primary Health & Dental Check-Up Camps</div>
+            <div>• Menstrual Hygiene & Awareness Workshops</div>
+          </div>
+        </div>
+
+        <!-- Wing 4 -->
+        <div class="nss-card nss-accent-amber p-6 space-y-4">
+          <div class="flex items-center space-x-3">
+            <span class="text-3xl">🏕️</span>
+            <div>
+              <h3 class="font-black text-lg text-slate-900">Rural Camp & Social Welfare Wing</h3>
+              <p class="text-xs text-amber-900 font-semibold">Student Lead: Pranav Kulkarni (AI&DS)</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            The heart of the NSS spirit: organizing the statutory 7-Day Residential Rural Camp in an adopted village under Pune District. Volunteers live with village communities, build stone-and-mud check dams (Vanrai Bandhara), conduct socio-economic surveys, and visit elderly welfare centers.
+          </p>
+          <div class="bg-amber-50 p-3 rounded-xl border border-amber-100 text-xs text-amber-950 space-y-1">
+            <div class="font-bold text-amber-900 text-[11px] uppercase">Key Annual Initiatives:</div>
+            <div>• 7-Day Special Winter Residential Camp at Adopted Village</div>
+            <div>• Construction of Rainwater Harvesting Vanrai Bandharas</div>
+            <div>• Welfare Visits and Pre-Festive Celebrations at Old Age Homes</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW: IITG-STYLE TEAM & LEADERSHIP (SCREENSHOT 5) ================= -->
+    <section id="view-team" class="hidden space-y-10">
+      
+      <div class="text-center">
+        <h2 class="iitg-heading">Our Team</h2>
+        <div class="iitg-green-bar"></div>
+      </div>
+
+      <!-- Institutional Leadership -->
+      <div class="space-y-4">
+        <h3 class="text-center text-lg sm:text-xl font-bold text-[#0A3981] uppercase tracking-wide">
+          Faculty Leadership & Advisory Board
+        </h3>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          
+          <!-- Dr. P. B. Mane -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-xs hover:shadow-md transition">
+            <img src="/images/team_principal.jpg" alt="Dr. P. B. Mane" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover mx-auto shadow-md border-4 border-slate-100 mb-4">
+            <h4 class="text-base sm:text-lg font-bold text-slate-900">Dr. P. B. Mane</h4>
+            <p class="text-xs font-bold text-[#0A3981] mt-1">Principal & Advisory Chair</p>
+            <p class="text-xs text-slate-500 mt-0.5">AISSMS IOIT, Pune</p>
+            <p class="text-xs text-slate-500 font-mono mt-2">📧 principal@aissmsioit.org</p>
+          </div>
+
+          <!-- Mr. Sachin Kokane -->
+          <div class="bg-white rounded-2xl border-2 border-green-500/60 p-6 text-center shadow-xs hover:shadow-md transition">
+            <img src="/images/team_officer.jpg" alt="Mr. Sachin Kokane" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover mx-auto shadow-md border-4 border-green-100 mb-4">
+            <h4 class="text-base sm:text-lg font-bold text-slate-900">Mr. Sachin Kokane</h4>
+            <p class="text-xs font-bold text-[#0A3981] mt-1">NSS Program Officer (Unit A-01)</p>
+            <p class="text-xs text-slate-600 mt-2 font-medium">Contact: <strong class="text-slate-800">+91 98220 12345</strong></p>
+            <p class="text-xs text-slate-500 font-mono mt-0.5">📧 sachin.kokane@aissmsioit.org</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Joint Student Coordinators Section matching Screenshot 5 -->
+      <div class="space-y-4 pt-4">
+        <h3 class="text-center text-lg sm:text-xl font-bold text-[#0A3981] uppercase tracking-wide">
+          Joint Student Coordinators
+        </h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          
+          <!-- Tanvi Deshpande -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-xs hover:shadow-md transition">
+            <img src="/images/team_student1.jpg" alt="Ms. Tanvi Deshpande" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover mx-auto shadow-md border-4 border-slate-100 mb-4">
+            <h4 class="text-base font-bold text-slate-900">Ms. Tanvi Deshpande</h4>
+            <p class="text-xs font-bold text-[#0A3981] mt-1">Joint Student Coordinator</p>
+            <p class="text-xs text-slate-500 mt-0.5">Head Volunteer • Information Technology</p>
+            <span class="inline-block mt-2 text-[10px] bg-blue-50 text-blue-800 px-2.5 py-0.5 rounded-full font-mono font-bold">IOIT-IT-2024-045</span>
+          </div>
+
+          <!-- Aditya Patil -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-xs hover:shadow-md transition">
+            <img src="/images/team_student2.jpg" alt="Mr. Aditya Patil" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover mx-auto shadow-md border-4 border-slate-100 mb-4">
+            <h4 class="text-base font-bold text-slate-900">Mr. Aditya Patil</h4>
+            <p class="text-xs font-bold text-[#0A3981] mt-1">Joint Student Coordinator</p>
+            <p class="text-xs text-slate-500 mt-0.5">Rural Camp Lead • Computer Engineering</p>
+            <span class="inline-block mt-2 text-[10px] bg-blue-50 text-blue-800 px-2.5 py-0.5 rounded-full font-mono font-bold">IOIT-CS-2024-012</span>
+          </div>
+
+          <!-- Pranav Kulkarni -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-xs hover:shadow-md transition">
+            <img src="/images/team_student3.jpg" alt="Mr. Pranav Kulkarni" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover mx-auto shadow-md border-4 border-slate-100 mb-4">
+            <h4 class="text-base font-bold text-slate-900">Mr. Pranav Kulkarni</h4>
+            <p class="text-xs font-bold text-[#0A3981] mt-1">Joint Student Coordinator</p>
+            <p class="text-xs text-slate-500 mt-0.5">Media & Outreach • AI & Data Science</p>
+            <span class="inline-block mt-2 text-[10px] bg-blue-50 text-blue-800 px-2.5 py-0.5 rounded-full font-mono font-bold">IOIT-AIDS-2024-028</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 0D: IITG-STYLE GLIMPSES & GALLERY ================= -->
+    <section id="view-gallery" class="hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-nss-navy">Glimpses of Community Action</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Visual highlights from our recent on-ground social service drives across Pune and adopted rural regions.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <div class="nss-card overflow-hidden group">
+          <div class="h-44 bg-gradient-to-tr from-red-800 to-rose-600 relative flex items-center justify-center p-6 text-white text-center">
+            <div>
+              <span class="text-4xl block mb-2">🩸</span>
+              <span class="font-bold text-sm">Mega Blood Donation Drive</span>
+              <span class="text-[11px] text-rose-200 block">Sassoon General Hospital Pune</span>
+            </div>
+            <span class="absolute top-3 right-3 bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm">6.0h Credit</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-sm text-slate-900">Sassoon General Hospital Blood Camp</h3>
+            <p class="text-xs text-slate-500 mt-1">Collected over 350 units of whole blood with 40+ student volunteers supporting registration and recovery desks.</p>
+          </div>
+        </div>
+
+        <div class="nss-card overflow-hidden group">
+          <div class="h-44 bg-gradient-to-tr from-emerald-800 to-teal-600 relative flex items-center justify-center p-6 text-white text-center">
+            <div>
+              <span class="text-4xl block mb-2">🧹</span>
+              <span class="font-bold text-sm">Swachh Wari Palkhi Sanitation</span>
+              <span class="text-[11px] text-emerald-200 block">Pandharpur Pilgrimage Route</span>
+            </div>
+            <span class="absolute top-3 right-3 bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm">8.0h Credit</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-sm text-slate-900">Swachh Wari Community Cleanliness</h3>
+            <p class="text-xs text-slate-500 mt-1">Cleared 15 tons of plastic and dry waste along Pune pilgrimage routes with municipal conservancy staff.</p>
+          </div>
+        </div>
+
+        <div class="nss-card overflow-hidden group">
+          <div class="h-44 bg-gradient-to-tr from-blue-800 to-cyan-600 relative flex items-center justify-center p-6 text-white text-center">
+            <div>
+              <span class="text-4xl block mb-2">🌊</span>
+              <span class="font-bold text-sm">Mula-Mutha River Restoration</span>
+              <span class="text-[11px] text-cyan-200 block">Sangam Ghat Riverbank</span>
+            </div>
+            <span class="absolute top-3 right-3 bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm">4.0h Credit</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-sm text-slate-900">Riverbank Ecological Cleaning</h3>
+            <p class="text-xs text-slate-500 mt-1">Removed water hyacinth and non-biodegradable debris at Sangam Ghat, promoting urban river rejuvenation.</p>
+          </div>
+        </div>
+
+        <div class="nss-card overflow-hidden group">
+          <div class="h-44 bg-gradient-to-tr from-green-900 to-emerald-700 relative flex items-center justify-center p-6 text-white text-center">
+            <div>
+              <span class="text-4xl block mb-2">🌲</span>
+              <span class="font-bold text-sm">Sinhagad Valley Tree Plantation</span>
+              <span class="text-[11px] text-green-200 block">Pune Foothills</span>
+            </div>
+            <span class="absolute top-3 right-3 bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm">5.0h Credit</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-sm text-slate-900">Sinhagad Green Belt Afforestation</h3>
+            <p class="text-xs text-slate-500 mt-1">Planted 500+ indigenous Neem, Banyan, and Peepal saplings with drip irrigation support.</p>
+          </div>
+        </div>
+
+        <div class="nss-card overflow-hidden group">
+          <div class="h-44 bg-gradient-to-tr from-amber-800 to-yellow-600 relative flex items-center justify-center p-6 text-white text-center">
+            <div>
+              <span class="text-4xl block mb-2">🏕️</span>
+              <span class="font-bold text-sm">7-Day Adopted Village Camp</span>
+              <span class="text-[11px] text-amber-200 block">Haveli Taluka, Pune</span>
+            </div>
+            <span class="absolute top-3 right-3 bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm">24.0h Credit</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-sm text-slate-900">Residential Winter Social Work</h3>
+            <p class="text-xs text-slate-500 mt-1">Constructed a stone-and-mud check dam (Bandhara) for water storage and surveyed 120 village households.</p>
+          </div>
+        </div>
+
+        <div class="nss-card overflow-hidden group">
+          <div class="h-44 bg-gradient-to-tr from-indigo-900 to-purple-700 relative flex items-center justify-center p-6 text-white text-center">
+            <div>
+              <span class="text-4xl block mb-2">🇮🇳</span>
+              <span class="font-bold text-sm">National Youth Day March</span>
+              <span class="text-[11px] text-indigo-200 block">Pune University Road</span>
+            </div>
+            <span class="absolute top-3 right-3 bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm">3.0h Credit</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-sm text-slate-900">National Youth & Road Safety Awareness</h3>
+            <p class="text-xs text-slate-500 mt-1">Street plays (Nukkad Natak) on road safety, helmet awareness, and Swami Vivekananda's ideals.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIEW 1: ADMIN DASHBOARD -->
+    <section id="view-admin-dashboard" class="hidden space-y-6">
+      
+      <!-- Top Metric Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        
+        <!-- Active Volunteers -->
+        <div class="nss-card nss-accent-navy p-5 hover:-translate-y-1 transition duration-200 group">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Volunteer Force</span>
+              <h4 class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">Active Volunteers</h4>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-900 flex items-center justify-center group-hover:scale-105 transition shadow-xs">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="mt-3 flex items-baseline justify-between">
+            <span id="kpi-volunteers-count" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">8</span>
+            <span class="text-[11px] text-blue-700 font-bold bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">Enrolled</span>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span>6 Academic Branches</span>
+            <span class="text-blue-600 font-semibold cursor-pointer hover:underline" onclick="App.navigateTo('volunteers')">Directory →</span>
+          </div>
+        </div>
+
+        <!-- Total Hours Logged Across Unit -->
+        <div class="nss-card nss-accent-emerald p-5 hover:-translate-y-1 transition duration-200 group">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Verified Service</span>
+              <h4 class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">Unit Hours Logged</h4>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:scale-105 transition shadow-xs">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="mt-3 flex items-baseline justify-between">
+            <span id="kpi-total-hours" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">636.0</span>
+            <span class="text-[11px] text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Approved</span>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span>Community Drives & Camps</span>
+            <span class="text-emerald-700 font-semibold cursor-pointer hover:underline" onclick="App.exportAttendanceCsv()">CSV Log ↓</span>
+          </div>
+        </div>
+
+        <!-- Target Completion Rate -->
+        <div class="nss-card nss-accent-amber p-5 hover:-translate-y-1 transition duration-200 group">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Statutory Compliance</span>
+              <h4 class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">120h Target Met</h4>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center group-hover:scale-105 transition shadow-xs">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="mt-3 flex items-baseline justify-between">
+            <span id="kpi-target-rate" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">25%</span>
+            <span id="kpi-completed-ratio" class="text-[11px] text-amber-800 font-bold bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">2 / 8 Certified</span>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span>4 nearing 120h mark</span>
+            <span class="text-amber-700 font-semibold">SPPU Credit</span>
+          </div>
+        </div>
+
+        <!-- Pending Hours Approval Queue -->
+        <div onclick="App.navigateTo('queue')" class="nss-card nss-accent-red p-5 hover:-translate-y-1 transition duration-200 cursor-pointer group">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Action Items</span>
+              <h4 class="text-xs sm:text-sm font-bold text-slate-700 group-hover:text-red-700 transition mt-0.5">Pending Review</h4>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-red-50 text-red-700 flex items-center justify-center group-hover:scale-105 transition shadow-xs">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="mt-3 flex items-baseline justify-between">
+            <span id="kpi-pending-queue" class="text-2xl sm:text-3xl font-black text-red-600 tracking-tight">5</span>
+            <span class="text-[11px] text-red-700 font-bold bg-red-50 px-2 py-0.5 rounded-full flex items-center space-x-1 border border-red-200">
+              <span class="w-2 h-2 rounded-full bg-red-500 animate-ping inline-block"></span>
+              <span>Needs Action</span>
+            </span>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span>Student claims waiting</span>
+            <span class="text-red-600 font-semibold group-hover:underline">Open Queue →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Toolbar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center space-x-2">
+          <span class="text-xs font-black uppercase tracking-wider text-slate-400">⚡ Officer Quick Actions:</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="App.openCreateEventModal()" class="bg-nss-navy hover:bg-blue-900 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center space-x-1.5 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+            </svg>
+            <span>Create New Event</span>
+          </button>
+          
+          <button onclick="App.openRegisterStudentModal()" class="bg-blue-800 hover:bg-blue-900 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center space-x-1.5 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+            </svg>
+            <span>Register Volunteer</span>
+          </button>
+
+          <button onclick="App.exportVolunteersCsv()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center space-x-1.5 border border-slate-300">
+            <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <span>Export Volunteers CSV</span>
+          </button>
+
+          <button onclick="App.exportAttendanceCsv()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center space-x-1.5 border border-slate-300">
+            <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <span>Export Hours CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Dashboard Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Left 2 Cols: Upcoming Events & Pending Queue Snapshot -->
+        <div class="lg:col-span-2 space-y-6">
+          
+          <!-- Upcoming Events Snapshot Card -->
+          <div class="nss-card overflow-hidden">
+            <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-nss-navy"></span>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Upcoming Event Snapshot</h3>
+              </div>
+              <button onclick="App.navigateTo('events')" class="text-xs font-bold text-blue-800 hover:text-blue-900 hover:underline flex items-center space-x-1">
+                <span>View All Drives</span>
+                <span>→</span>
+              </button>
+            </div>
+            
+            <div id="admin-upcoming-events-list" class="divide-y divide-slate-100">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Pending Approvals Quick-Review Widget -->
+          <div class="nss-card overflow-hidden">
+            <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Pending Hours Approvals</h3>
+                <span id="admin-pending-badge" class="ml-2 text-xs bg-red-100 text-red-700 font-black px-2 py-0.5 rounded-full border border-red-200">5</span>
+              </div>
+              <button onclick="App.navigateTo('queue')" class="text-xs font-bold text-blue-800 hover:text-blue-900 hover:underline">
+                Full Queue →
+              </button>
+            </div>
+
+            <div id="admin-quick-pending-list" class="divide-y divide-slate-100">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 1 Col: Top Achievers & Category Distribution -->
+        <div class="space-y-6">
+          
+          <!-- Top Volunteer Achievers (120h Target Watch) -->
+          <div class="nss-card p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Service Leaderboard</span>
+                <h3 class="font-black text-slate-900 text-sm sm:text-base">Top Volunteers</h3>
+              </div>
+              <button onclick="App.navigateTo('volunteers')" class="text-xs font-bold text-blue-800 hover:underline">Directory →</button>
+            </div>
+            <div id="admin-top-volunteers-list" class="space-y-2.5">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- NSS Service Categories Breakdown -->
+          <div class="nss-card p-5">
+            <div class="mb-3">
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Activity Diversity</span>
+              <h3 class="font-black text-slate-900 text-sm sm:text-base">Service Hours by Activity</h3>
+            </div>
+            <div id="admin-category-breakdown" class="space-y-3">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- VIEW 2: VOLUNTEER DASHBOARD (STUDENT VIEW) -->
+    <section id="view-volunteer-dashboard" class="hidden space-y-6">
+      
+      <!-- Student Profile Welcome Banner -->
+      <div class="bg-gradient-to-r from-nss-navy via-nss-navyLight to-blue-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden border border-blue-800">
+        <div class="absolute -right-6 -bottom-6 w-48 h-48 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 relative z-10">
+          <div>
+            <div class="flex items-center space-x-2 mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400 text-nss-navy shadow-xs">AISSMS IOIT Enrolled Volunteer</span>
+              <span id="vol-dash-roll" class="text-xs text-blue-200 font-mono font-bold bg-white/10 px-2 py-0.5 rounded">IOIT-IT-2024-045</span>
+            </div>
+            <h2 id="vol-dash-greeting" class="text-2xl sm:text-3xl font-black tracking-tight">Welcome back!</h2>
+            <p id="vol-dash-sub" class="text-slate-300 text-xs sm:text-sm mt-1 font-medium">Information Technology • 3rd Year (2024-28)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="App.openLogHoursModal()" class="bg-amber-400 hover:bg-amber-500 text-nss-navy font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition flex items-center space-x-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+              </svg>
+              <span>+ Log Service Hours</span>
+            </button>
+            <button id="vol-view-cert-btn" onclick="App.openCertificateModal()" class="hidden bg-white/15 hover:bg-white/25 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-white/30 transition flex items-center space-x-1.5 shadow-sm">
+              <span>🏆</span>
+              <span>View Certificate of Merit</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 120-HOUR ANNUAL REQUIREMENT PROGRESS CARD (CORE MVP FEATURE) -->
+      <div class="nss-card nss-accent-amber p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          
+          <!-- Left: Circular Gauge & Numbers -->
+          <div class="flex items-center space-x-6 sm:space-x-8">
+            <!-- Radial Progress SVG -->
+            <div class="relative w-28 h-28 sm:w-32 sm:h-32 flex-shrink-0 flex items-center justify-center">
+              <svg class="w-full h-full" viewBox="0 0 100 100">
+                <!-- Background track -->
+                <circle cx="50" cy="50" r="42" stroke="#e2e8f0" stroke-width="9" fill="transparent"/>
+                <!-- Progress bar -->
+                <circle id="vol-progress-circle" cx="50" cy="50" r="42" stroke="#0b2545" stroke-width="9" 
+                        stroke-dasharray="264" stroke-dashoffset="70" stroke-linecap="round" fill="transparent" class="progress-ring-circle"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span id="vol-progress-pct" class="text-xl sm:text-2xl font-black text-nss-navy">101%</span>
+                <span class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">Completed</span>
+              </div>
+            </div>
+
+            <!-- Stats Details -->
+            <div>
+              <div class="flex items-center space-x-2">
+                <span id="vol-milestone-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                  🏅 Requirement Achieved!
+                </span>
+                <span id="vol-pending-hours-badge" class="hidden text-xs bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full border border-amber-300">
+                  +6.0h Pending Review
+                </span>
+              </div>
+              <div class="mt-2 flex items-baseline space-x-1.5">
+                <span id="vol-approved-hours" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">122.0</span>
+                <span class="text-slate-400 text-sm sm:text-base font-semibold">/ 120.0 Verified Hours</span>
+              </div>
+              <p id="vol-remaining-text" class="text-xs sm:text-sm text-slate-600 mt-1 font-medium">
+                🎯 <strong>0.0 hours</strong> remaining to fulfill annual NSS certification requirement.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Milestone Roadmap Badges -->
+          <div class="border-t md:border-t-0 md:border-l border-slate-100 md:pl-8 pt-4 md:pt-0">
+            <div class="flex items-center justify-between mb-3">
+              <p class="text-[10px] font-black uppercase tracking-wider text-slate-400">Statutory Milestones</p>
+              <span class="text-[10px] text-blue-900 font-bold">Annual Target: 120h</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+              
+              <div id="milestone-25" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-base sm:text-lg">🥉</div>
+                <div class="text-xs font-black text-slate-800 mt-1">25h</div>
+                <div class="text-[9px] text-slate-500 font-medium">Initiate</div>
+              </div>
+
+              <div id="milestone-60" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-base sm:text-lg">🥈</div>
+                <div class="text-xs font-black text-slate-800 mt-1">60h</div>
+                <div class="text-[9px] text-slate-500 font-medium">Halfway</div>
+              </div>
+
+              <div id="milestone-90" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-base sm:text-lg">🥇</div>
+                <div class="text-xs font-black text-slate-800 mt-1">90h</div>
+                <div class="text-[9px] text-slate-500 font-medium">Senior</div>
+              </div>
+
+              <div id="milestone-120" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-base sm:text-lg">🏅</div>
+                <div class="text-xs font-black text-slate-800 mt-1">120h</div>
+                <div class="text-[9px] text-slate-500 font-medium">Certified</div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Linear Progress Visual Bar -->
+        <div class="mt-6 pt-5 border-t border-slate-100">
+          <div class="flex justify-between text-xs text-slate-600 font-semibold mb-2">
+            <span>Overall Progress: <strong id="vol-progress-bar-text" class="text-slate-900 font-bold">122.0 / 120.0 Hours</strong></span>
+            <span id="vol-progress-status-text" class="text-emerald-700 font-bold">SPPU NSS Requirement Met</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200">
+            <div id="vol-progress-bar" class="bg-gradient-to-r from-nss-navy to-emerald-600 h-3 rounded-full transition-all duration-700" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Col Grid: Next Upcoming Event & Recent Submissions -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Next Upcoming Event Card -->
+        <div class="nss-card nss-accent-blue p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-black uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+                ⭐ Recommended Next Drive
+              </span>
+              <button onclick="App.navigateTo('events')" class="text-xs font-bold text-blue-800 hover:underline">All Events →</button>
+            </div>
+            
+            <div id="vol-next-event-content">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-slate-500 font-medium">Eligible for SPPU verified NSS hours</span>
+            <button onclick="App.navigateTo('events')" class="text-xs font-bold text-nss-navy hover:text-blue-800 flex items-center space-x-1">
+              <span>View Planner</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Recent Hours Activity & Status -->
+        <div class="nss-card p-6">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Claim Audits</span>
+              <h3 class="font-black text-slate-900 text-sm sm:text-base">Recent Hours Submissions</h3>
+            </div>
+            <button onclick="App.navigateTo('history')" class="text-xs font-bold text-blue-800 hover:underline">Full History →</button>
+          </div>
+
+          <div id="vol-recent-logs-list" class="divide-y divide-slate-100">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- VIEW 3: VOLUNTEER DIRECTORY (ADMIN CORE FEATURE) -->
+    <section id="view-volunteers" class="hidden space-y-5">
+      
+      <!-- Directory Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-nss-navy">Volunteer Directory</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Manage enrolled student volunteers, track individual hours, and export annual compliance reports.</p>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <!-- Export Buttons -->
+          <div class="flex items-center space-x-1.5">
+            <button onclick="App.exportVolunteersCsv()" title="Download Volunteer Directory as CSV" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-3 py-2 rounded-lg text-xs sm:text-sm shadow-sm transition flex items-center space-x-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+              <span>Export Volunteers CSV</span>
+            </button>
+            <button onclick="App.exportAttendanceCsv()" title="Download Attendance Records as CSV" class="bg-slate-700 hover:bg-slate-800 text-white font-semibold px-3 py-2 rounded-lg text-xs sm:text-sm shadow-sm transition flex items-center space-x-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+              <span class="hidden sm:inline">Export Hours CSV</span>
+            </button>
+          </div>
+
+          <!-- Register Student Modal Trigger -->
+          <button onclick="App.openRegisterStudentModal()" class="bg-nss-navy hover:bg-nss-navyLight text-white font-semibold px-3.5 py-2 rounded-lg text-xs sm:text-sm shadow-sm transition flex items-center space-x-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+            </svg>
+            <span>+ Register Student</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters & Search Toolbar -->
+      <div class="nss-card p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <!-- Search bar -->
+        <div class="relative flex-grow max-w-md">
+          <input type="text" id="vol-search-input" oninput="App.filterVolunteers()" placeholder="Search by name, student roll ID, or email..." 
+                 class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent transition">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+
+        <!-- Filter dropdowns -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Department Filter -->
+          <select id="vol-dept-filter" onchange="App.filterVolunteers()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-800 transition">
+            <option value="all">All AISSMS IOIT Branches</option>
+            <option value="Computer Engineering">Computer Engineering</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="AI & Data Science">AI & Data Science</option>
+            <option value="Electronics & Telecom">Electronics & Telecom</option>
+            <option value="Electrical Engineering">Electrical Engineering</option>
+            <option value="Instrumentation Engineering">Instrumentation Engineering</option>
+            <option value="First Year Engineering">First Year Engineering</option>
+          </select>
+
+          <!-- 120h Status Filter -->
+          <select id="vol-status-filter" onchange="App.filterVolunteers()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-800 transition">
+            <option value="all">All 120h Status</option>
+            <option value="completed">Completed (≥ 120 hrs)</option>
+            <option value="ontrack">On Track (60 - 119 hrs)</option>
+            <option value="needs">Needs Hours (< 60 hrs)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Volunteer Directory Data Table -->
+      <div class="nss-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-600 font-bold uppercase tracking-wider text-[11px]">
+              <tr>
+                <th scope="col" class="px-4 sm:px-6 py-4">Volunteer Name</th>
+                <th scope="col" class="px-4 py-4">Student / Roll ID</th>
+                <th scope="col" class="px-4 py-4">Department & Batch</th>
+                <th scope="col" class="px-4 py-4">Contact</th>
+                <th scope="col" class="px-4 py-4 text-center">Approved Hours</th>
+                <th scope="col" class="px-4 py-4 text-center">120h Target Progress</th>
+                <th scope="col" class="px-4 sm:px-6 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="volunteers-table-body" class="divide-y divide-slate-100 bg-white">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table Empty State -->
+        <div id="volunteers-empty-state" class="hidden p-8 text-center text-slate-500">
+          <p class="font-medium">No volunteers match the selected filter criteria.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- VIEW 4: EVENT CALENDAR & PLANNER (CRUD) -->
+    <section id="view-events" class="hidden space-y-6">
+      
+      <div class="text-center">
+        <h2 class="iitg-heading">Events</h2>
+        <div class="iitg-green-bar"></div>
+      </div>
+
+      <!-- Events Filter Tabs & Controls -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Events Filter Tabs -->
+        <div class="bg-slate-200/60 p-1 rounded-xl inline-flex space-x-1 border border-slate-200 self-start sm:self-auto">
+          <button onclick="App.filterEvents('all')" id="ev-tab-all" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#0A3981] text-white shadow-xs transition">
+            All Events
+          </button>
+          <button onclick="App.filterEvents('upcoming')" id="ev-tab-upcoming" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+            Upcoming Drives
+          </button>
+          <button onclick="App.filterEvents('completed')" id="ev-tab-completed" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+            Past Events
+          </button>
+        </div>
+
+        <!-- Search & Actions -->
+        <div class="flex items-center space-x-2 flex-grow max-w-md justify-end">
+          <div class="relative flex-grow">
+            <input type="text" id="ev-search-input" oninput="App.onEventSearchInput()" placeholder="Search drives..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-800 transition">
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </div>
+
+          <!-- Create Event Button (Visible to Admin) -->
+          <button id="btn-admin-create-event" onclick="App.openCreateEventModal()" class="bg-[#0A3981] hover:bg-blue-900 text-white font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm shadow-sm transition flex items-center space-x-1.5 flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+            </svg>
+            <span>+ Create Event</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Events Grid matching Screenshot 3 (4 across on large screens) -->
+      <div id="events-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Dynamically populated -->
+      </div>
+
+    </section>
+
+    <!-- VIEW 5: ATTENDANCE & HOURS TRACKING (ADMIN PENDING QUEUE) -->
+    <section id="view-queue" class="hidden space-y-5">
+      
+      <!-- Queue Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-nss-navy">Hours Approval Queue</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Review pending volunteer service hour submissions and credit toward annual 120h targets.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Bulk Approve Button -->
+          <button id="btn-bulk-approve" onclick="App.bulkApproveHours()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm shadow-sm transition flex items-center space-x-1.5">
+            <span>✓</span>
+            <span>Approve All Pending</span>
+          </button>
+
+          <!-- Queue status switcher -->
+          <div class="bg-slate-200/60 p-1 rounded-xl flex space-x-1 text-xs border border-slate-200">
+            <button onclick="App.filterQueue('pending')" id="queue-filter-pending" class="px-3.5 py-1.5 rounded-lg font-bold bg-white text-nss-navy shadow-xs transition">
+              Pending (<span id="queue-count-pending">5</span>)
+            </button>
+            <button onclick="App.filterQueue('approved')" id="queue-filter-approved" class="px-3.5 py-1.5 rounded-lg font-semibold text-slate-600 hover:text-slate-900 transition">
+              Approved
+            </button>
+            <button onclick="App.filterQueue('rejected')" id="queue-filter-rejected" class="px-3.5 py-1.5 rounded-lg font-semibold text-slate-600 hover:text-slate-900 transition">
+              Rejected
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Approvals List / Cards -->
+      <div id="queue-list" class="space-y-3">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Queue Empty State -->
+      <div id="queue-empty-state" class="hidden bg-white rounded-xl p-12 text-center border border-slate-200">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+        </div>
+        <h4 class="font-bold text-slate-800 text-base">All Caught Up!</h4>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">There are no pending hours logs waiting for review.</p>
+      </div>
+
+    </section>
+
+    <!-- VIEW 6: MY HOURS HISTORY (VOLUNTEER VIEW) -->
+    <section id="view-history" class="hidden space-y-5">
+      
+      <!-- History Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-nss-navy">My Service Log History</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Track all your submitted service hours, admin approvals, and feedback.</p>
+        </div>
+
+        <button onclick="App.openLogHoursModal()" class="bg-amber-400 hover:bg-amber-500 text-nss-navy font-bold px-3.5 py-2 rounded-lg text-xs sm:text-sm shadow-sm transition flex items-center space-x-1.5 self-start">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+          </svg>
+          <span>Log New Hours</span>
+        </button>
+      </div>
+
+      <!-- Student History Table -->
+      <div class="nss-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-600 font-bold uppercase tracking-wider text-[11px]">
+              <tr>
+                <th scope="col" class="px-4 sm:px-6 py-4">Event & Activity</th>
+                <th scope="col" class="px-4 py-4">Date</th>
+                <th scope="col" class="px-4 py-4 text-center">Hours Claimed</th>
+                <th scope="col" class="px-4 py-4">Status</th>
+                <th scope="col" class="px-4 py-4">Reviewer Remarks / Feedback</th>
+              </tr>
+            </thead>
+            <tbody id="student-history-table-body" class="divide-y divide-slate-100 bg-white">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12 text-center text-xs text-slate-500 hidden md:block">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center space-x-2">
+        <span class="font-bold text-nss-navy">National Service Scheme (NSS)</span>
+        <span>• Ministry of Youth Affairs & Sports</span>
+      </div>
+      <div>
+        <span>Annual 120-Hour Service Tracking Portal • Modern MVP</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MOBILE BOTTOM NAVIGATION BAR ================= -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-2xl z-40 px-2 py-1.5 flex justify-around items-center">
+    <!-- Populated dynamically based on role -->
+  </nav>
+
+  <!-- ================= MODAL: EVENT DETAILS & RSVP (SCREENSHOT 3) ================= -->
+  <div id="modal-event-details" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+      <div class="relative h-52 w-full overflow-hidden bg-slate-900">
+        <img id="detail-ev-img" src="/images/hero_volunteers.jpg" alt="Event Banner" class="w-full h-full object-cover">
+        <button onclick="App.closeModals()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/90 transition">✕</button>
+        <span id="detail-ev-category" class="absolute bottom-3 left-3 bg-[#0A3981] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm"></span>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <h3 id="detail-ev-title" class="font-black text-xl text-[#0A3981] leading-tight uppercase font-sans"></h3>
+          <p id="detail-ev-date" class="text-xs font-bold text-green-600 mt-1"></p>
+        </div>
+        <p id="detail-ev-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs text-slate-700 space-y-2">
+          <div>📍 <strong>Location:</strong> <span id="detail-ev-loc" class="text-slate-800"></span></div>
+          <div>⏱️ <strong>Service Hours Credit:</strong> <span id="detail-ev-hours" class="font-bold text-[#0A3981]"></span></div>
+          <div>👤 <strong>Faculty Coordinator:</strong> <span id="detail-ev-coord" class="text-slate-800"></span></div>
+        </div>
+        <div id="detail-ev-actions" class="flex items-center justify-between pt-2">
+          <button onclick="App.closeModals()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Close</button>
+          <div id="detail-ev-action-btn"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: LOG HOURS (VOLUNTEER) ================= -->
+  <div id="modal-log-hours" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+      
+      <div class="bg-nss-card-header px-6 py-4 text-white flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <h3 class="font-bold text-base sm:text-lg">Log Service Hours</h3>
+        </div>
+        <button onclick="App.closeModals()" class="text-slate-300 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-log-hours" onsubmit="App.handleLogHoursSubmit(event)" class="p-6 space-y-4">
+        
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Select Completed Event *</label>
+          <select id="log-event-id" required onchange="App.onLogEventSelected()" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+            <!-- Dynamically populated with events -->
+          </select>
+          <p id="log-event-hint" class="text-[11px] text-slate-500 mt-1">Select an NSS drive you participated in.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Hours Spent *</label>
+            <input type="number" id="log-hours" required step="0.5" min="0.5" max="24" value="4.0" 
+                   class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+            <span class="text-[10px] text-slate-400">Standard shift: 4.0 - 8.0 hrs</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Date Attended *</label>
+            <input type="date" id="log-date" required class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Role / Activity Type *</label>
+          <select id="log-activity-type" required class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+            <option value="Field Volunteer">Field Volunteer (Core Activities)</option>
+            <option value="Registration Desk">Registration & Verification Desk</option>
+            <option value="Logistics Support">Logistics, Transport & Refreshments</option>
+            <option value="First Aid Support">First Aid & Medical Station</option>
+            <option value="Team Lead">Student Team Leader / Coordinator</option>
+            <option value="Publicity & Outreach">Publicity, Media & Public Awareness</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Service Reflection & Activity Notes *</label>
+          <textarea id="log-notes" required rows="3" placeholder="Briefly describe your duties (e.g., managed registration desk, planted 20 saplings, distributed first-aid supplies)..."
+                    class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none"></textarea>
+          <p class="text-[11px] text-slate-400 mt-0.5">Will be verified by NSS Officer before crediting towards your 120-hour goal.</p>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end space-x-2">
+          <button type="button" onclick="App.closeModals()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+            Cancel
+          </button>
+          <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-nss-navy font-bold px-5 py-2 rounded-lg text-xs sm:text-sm shadow-md transition flex items-center space-x-1.5">
+            <span>Submit for Approval</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CREATE / EDIT EVENT (ADMIN) ================= -->
+  <div id="modal-event" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+      
+      <div class="bg-nss-card-header px-6 py-4 text-white flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <h3 id="modal-event-title" class="font-bold text-base sm:text-lg">Create New NSS Event</h3>
+        </div>
+        <button onclick="App.closeModals()" class="text-slate-300 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-event" onsubmit="App.handleEventFormSubmit(event)" class="p-6 space-y-3.5">
+        <input type="hidden" id="event-edit-id" value="">
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Event Title *</label>
+          <input type="text" id="event-title" required placeholder="e.g. Swachh Bharat Cleanliness Marathon" 
+                 class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Category *</label>
+            <select id="event-category" required class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+              <option value="Blood Donation">Blood Donation</option>
+              <option value="Cleanliness Drive">Cleanliness Drive</option>
+              <option value="Tree Plantation">Tree Plantation</option>
+              <option value="Education & Literacy">Education & Literacy</option>
+              <option value="Health & Hygiene">Health & Hygiene</option>
+              <option value="Disaster Relief">Disaster Relief</option>
+              <option value="Awareness Rally">Awareness Rally</option>
+              <option value="Community Service">Community Service</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Expected Service Hours *</label>
+            <input type="number" id="event-hours" required step="0.5" min="1" max="24" value="4.0" 
+                   class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Date *</label>
+            <input type="date" id="event-date" required class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Time Range *</label>
+            <input type="text" id="event-time" required placeholder="e.g. 09:00 AM - 01:00 PM" value="09:00 AM - 01:00 PM"
+                   class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Location *</label>
+          <input type="text" id="event-location" required placeholder="e.g. College Main Quad & Community Center" 
+                 class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Max Volunteers</label>
+            <input type="number" id="event-max-volunteers" value="50" min="5" max="500" 
+                   class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Status</label>
+            <select id="event-status" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+              <option value="upcoming">Upcoming</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Coordinator Name</label>
+            <input type="text" id="event-coord-name" placeholder="Faculty / Student Lead" 
+                   class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Coordinator Phone</label>
+            <input type="tel" id="event-coord-phone" placeholder="+91 98765 00000" 
+                   class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Description</label>
+          <textarea id="event-desc" rows="2" placeholder="Brief event briefing and instructions for students..."
+                    class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end space-x-2">
+          <button type="button" onclick="App.closeModals()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+            Cancel
+          </button>
+          <button type="submit" class="bg-nss-navy hover:bg-nss-navyLight text-white font-bold px-5 py-2 rounded-lg text-xs sm:text-sm shadow-md transition">
+            Save Event
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: REGISTER STUDENT (ADMIN) ================= -->
+  <div id="modal-register-student" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+      
+      <div class="bg-nss-card-header px-6 py-4 text-white flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
+          <h3 class="font-bold text-base sm:text-lg">Register Volunteer Student</h3>
+        </div>
+        <button onclick="App.closeModals()" class="text-slate-300 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-register-student" onsubmit="App.handleRegisterStudentSubmit(event)" class="p-6 space-y-3.5">
+        
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Full Student Name *</label>
+          <input type="text" id="reg-name" required placeholder="e.g. Siddharth Rao" 
+                 class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Student / Roll ID *</label>
+            <input type="text" id="reg-roll" required placeholder="NSS-2024-009" 
+                   class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none font-mono">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Contact Phone *</label>
+            <input type="tel" id="reg-phone" required placeholder="+91 98765 00000" 
+                   class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">College Email *</label>
+          <input type="email" id="reg-email" required placeholder="siddharth.r@college.edu" 
+                 class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Department *</label>
+            <select id="reg-dept" required class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+              <option value="Computer Engineering">Computer Engineering</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="AI & Data Science">AI & Data Science</option>
+              <option value="Electronics & Telecom">Electronics & Telecom</option>
+              <option value="Electrical Engineering">Electrical Engineering</option>
+              <option value="Instrumentation Engineering">Instrumentation Engineering</option>
+              <option value="First Year Engineering">First Year Engineering (FE)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Batch / Academic Year *</label>
+            <input type="text" id="reg-batch" required placeholder="2nd Year (2024-28)" value="2nd Year (2024-28)"
+                   class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end space-x-2">
+          <button type="button" onclick="App.closeModals()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+            Cancel
+          </button>
+          <button type="submit" class="bg-blue-800 hover:bg-blue-900 text-white font-bold px-5 py-2 rounded-lg text-xs sm:text-sm shadow-md transition">
+            Register Volunteer
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: REJECT HOURS REASON ================= -->
+  <div id="modal-reject-reason" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+      <div class="bg-red-700 px-6 py-4 text-white flex items-center justify-between">
+        <h3 class="font-bold text-base">Reject Service Hours Claim</h3>
+        <button onclick="App.closeModals()" class="text-white hover:text-slate-200">✕</button>
+      </div>
+      <form id="form-reject-reason" onsubmit="App.handleRejectSubmit(event)" class="p-6 space-y-4">
+        <input type="hidden" id="reject-log-id" value="">
+        <p class="text-xs text-slate-600">Provide constructive feedback to the volunteer explaining why this attendance claim cannot be approved.</p>
+        
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1 uppercase">Reason for Rejection *</label>
+          <textarea id="reject-reason-text" required rows="3" placeholder="e.g. Departure recorded early at 11:30 AM without sign-out. Please claim 2.5 hours."
+                    class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-red-600 focus:outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end space-x-2 pt-2">
+          <button type="button" onclick="App.closeModals()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="bg-red-700 hover:bg-red-800 text-white font-bold px-4 py-2 rounded-lg text-xs shadow-md">Confirm Rejection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: OFFICIAL NSS CERTIFICATE OF MERIT ================= -->
+  <div id="modal-certificate" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto border-4 border-amber-500">
+      
+      <!-- Top Action Bar inside Modal -->
+      <div class="bg-nss-navy text-white px-5 py-3 flex items-center justify-between no-print">
+        <div class="flex items-center space-x-2">
+          <span class="text-amber-400">🏅</span>
+          <span class="font-bold text-sm sm:text-base">NSS National Service Scheme • Certificate of Merit</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-nss-navy font-bold px-3 py-1.5 rounded-lg text-xs transition flex items-center space-x-1 shadow">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+            </svg>
+            <span>Print / Save PDF</span>
+          </button>
+          <button onclick="App.closeModals()" class="text-slate-300 hover:text-white p-1">✕</button>
+        </div>
+      </div>
+
+      <!-- Printable Certificate Layout -->
+      <div id="certificate-print-area" class="p-6 sm:p-10 bg-amber-50/20 text-center relative border-8 border-double border-amber-600 m-2 sm:m-4 rounded-xl">
+        
+        <!-- Subtle Watermark Seal -->
+        <div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+          <svg class="w-96 h-96 text-nss-navy" viewBox="0 0 100 100" fill="currentColor">
+            <circle cx="50" cy="50" r="46"/>
+          </svg>
+        </div>
+
+        <!-- Header Seals: AISSMS Crest + SPPU NSS Wheel -->
+        <div class="flex items-center justify-between sm:justify-center sm:space-x-6 mb-4 px-2">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 bg-white rounded-full p-1 border-2 border-amber-600 shadow-sm flex items-center justify-center">
+            <img src="/images/aissms_logo.svg" alt="AISSMS IOIT Crest" class="w-full h-full object-contain" onerror="this.src='/images/aissms_logo.png'">
+          </div>
+          <div class="text-center px-1">
+            <h1 class="text-xs sm:text-base font-black font-serif text-slate-700 uppercase tracking-widest leading-tight">All India Shri Shivaji Memorial Society's</h1>
+            <h2 class="text-base sm:text-2xl font-black font-serif text-nss-navy tracking-wide uppercase leading-tight mt-0.5">INSTITUTE OF INFORMATION TECHNOLOGY, PUNE</h2>
+            <p class="text-[10px] sm:text-xs text-slate-600 tracking-wider font-semibold mt-1">NATIONAL SERVICE SCHEME (NSS UNIT A-01) • SAVITRIBAI PHULE PUNE UNIVERSITY</p>
+            <p class="text-[9px] sm:text-[10px] text-slate-500 font-mono tracking-normal">NAAC 'A+' Grade Accredited | Approved by AICTE, New Delhi</p>
+          </div>
+          <div class="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 bg-white rounded-full p-1 border-2 border-red-600 shadow-sm flex items-center justify-center">
+            <img src="/images/nss_logo.svg" alt="NSS Sun Wheel Emblem" class="w-full h-full object-contain" onerror="this.src='/images/nss_logo.png'">
+          </div>
+        </div>
+
+        <div class="inline-block border-b-2 border-t-2 border-amber-600 py-1 px-8 mb-6">
+          <span class="text-base sm:text-xl font-bold font-serif uppercase tracking-widest text-amber-800">CERTIFICATE OF MERIT</span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 italic">This is to solemnly certify that</p>
+        
+        <h2 id="cert-student-name" class="text-2xl sm:text-4xl font-extrabold font-serif text-nss-navy my-2">Tanvi Deshpande</h2>
+        
+        <p class="text-xs sm:text-sm text-slate-600">
+          Roll / Enrollment No: <strong id="cert-student-roll" class="font-mono text-slate-900">IOIT-IT-2024-045</strong> | Department: <strong id="cert-student-dept" class="text-slate-900">Information Technology</strong>
+        </p>
+
+        <p class="text-xs sm:text-sm text-slate-700 max-w-xl mx-auto mt-4 leading-relaxed">
+          has actively rendered exceptional and meritorious volunteer service as an enrolled member of the <strong>AISSMS IOIT NSS Unit</strong>, successfully fulfilling and exceeding the statutory annual requirement of <strong>120 Hours</strong> of community service, rural camp social work, riverbank cleanups, and blood donation drives.
+        </p>
+
+        <div class="my-6 inline-flex items-center space-x-3 bg-amber-100/70 border border-amber-400 px-6 py-2 rounded-full">
+          <span class="text-amber-800 font-bold text-xs uppercase tracking-wider">Total Verified Service Hours:</span>
+          <span id="cert-total-hours" class="text-lg font-black text-nss-navy">122.0 Hours</span>
+        </div>
+
+        <!-- Signatures & Seals -->
+        <div class="grid grid-cols-3 gap-4 pt-8 mt-6 border-t border-slate-200 text-xs">
+          <div>
+            <div class="font-serif italic text-slate-400 mb-1">Sachin Kokane</div>
+            <div class="border-t border-slate-400 pt-1 font-bold text-slate-800">Mr. Sachin Kokane</div>
+            <div class="text-[10px] text-slate-500">NSS Program Officer, AISSMS IOIT</div>
+          </div>
+
+          <div class="flex flex-col items-center justify-center">
+            <div class="w-16 h-16 rounded-full border-2 border-amber-600 flex items-center justify-center text-[9px] font-bold text-amber-800 rotate-[-12deg] bg-amber-50/50 text-center leading-tight">
+              AISSMS IOIT<br>NSS UNIT<br>SEAL
+            </div>
+          </div>
+
+          <div>
+            <div class="font-serif italic text-slate-400 mb-1">Dr. P. B. Mane</div>
+            <div class="border-t border-slate-400 pt-1 font-bold text-slate-800">Dr. P. B. Mane</div>
+            <div class="text-[10px] text-slate-500">Principal, AISSMS IOIT Pune</div>
+          </div>
+        </div>
+
+        <p class="text-[9px] text-slate-400 mt-6 uppercase tracking-wider font-mono">
+          Certificate ID: AISSMS-IOIT-NSS-2026-CERT-<span id="cert-id-suffix">001</span> • Verified Digital Record
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= MODAL: EVENT REGISTRATION ROSTER (ADMIN) ================= -->
+  <div id="modal-event-roster" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
+      <div class="bg-nss-card-header px-6 py-4 text-white flex items-center justify-between flex-shrink-0">
+        <div>
+          <h3 id="roster-event-title" class="font-bold text-base sm:text-lg">Registered Volunteers Roster</h3>
+          <p id="roster-event-subtitle" class="text-xs text-slate-300">RSVP list of student volunteers signed up for this drive</p>
+        </div>
+        <button onclick="App.closeModals()" class="text-slate-300 hover:text-white p-1 rounded-lg">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-grow space-y-4">
+        <div id="roster-count-banner" class="bg-blue-50 border border-blue-200 text-blue-900 px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center justify-between">
+          <span>Total Signed-Up: <strong id="roster-total-count">0</strong> Volunteers</span>
+          <span class="text-slate-500">Attendance status can be verified during the camp</span>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
+            <thead class="bg-slate-50 font-bold uppercase tracking-wider text-[11px] text-slate-600">
+              <tr>
+                <th class="px-4 py-3">Student Name</th>
+                <th class="px-4 py-3">Roll ID</th>
+                <th class="px-4 py-3">Department</th>
+                <th class="px-4 py-3">Phone</th>
+                <th class="px-4 py-3 text-center">Blood Group</th>
+              </tr>
+            </thead>
+            <tbody id="roster-table-body" class="divide-y divide-slate-100 bg-white">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="px-6 py-3 border-t border-slate-100 bg-slate-50 flex justify-end flex-shrink-0">
+        <button onclick="App.closeModals()" class="bg-nss-navy hover:bg-nss-navyLight text-white font-semibold px-4 py-2 rounded-lg text-xs transition">
+          Close Roster
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: STUDENT SERVICE RECORD TRANSCRIPT (FORM A) ================= -->
+  <div id="modal-transcript" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto border-2 border-slate-300 flex flex-col">
+      <div class="bg-nss-navy text-white px-5 py-3 flex items-center justify-between no-print flex-shrink-0">
+        <div class="flex items-center space-x-2">
+          <span>📜</span>
+          <span class="font-bold text-sm sm:text-base">NSS Official Service Transcript & Record Sheet</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-nss-navy font-bold px-3 py-1.5 rounded-lg text-xs transition flex items-center space-x-1 shadow">
+            <span>🖨️ Print Transcript</span>
+          </button>
+          <button onclick="App.closeModals()" class="text-slate-300 hover:text-white p-1">✕</button>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 bg-white text-slate-800 flex-grow" id="transcript-print-area">
+        <div class="text-center border-b pb-4 mb-5">
+          <h2 class="text-lg font-black text-nss-navy uppercase">AISSMS INSTITUTE OF INFORMATION TECHNOLOGY, PUNE</h2>
+          <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider">National Service Scheme (NSS Unit)</h3>
+          <p class="text-xs text-slate-500">Form A • Annual Student Volunteer Community Service Performance Record</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6">
+          <div>
+            <span class="text-slate-500 block">Volunteer Name:</span>
+            <strong id="trans-name" class="text-slate-900 text-sm">Aditya Patil</strong>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Roll / Enrollment ID:</span>
+            <strong id="trans-roll" class="font-mono text-slate-900 text-sm">IOIT-CS-2024-012</strong>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Department & Batch:</span>
+            <span id="trans-dept" class="text-slate-800 font-semibold">Computer Engineering (2023-27)</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Verified Approved Hours:</span>
+            <strong id="trans-hours" class="text-emerald-700 font-extrabold text-sm">88.0 / 120.0 Hours (73%)</strong>
+          </div>
+        </div>
+
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Verified Community Service History</h4>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl mb-6">
+          <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
+            <thead class="bg-slate-50 font-bold text-slate-600 text-[11px]">
+              <tr>
+                <th class="px-3 py-2.5">Date</th>
+                <th class="px-3 py-2.5">Event Name</th>
+                <th class="px-3 py-2.5">Category</th>
+                <th class="px-3 py-2.5">Activity Role</th>
+                <th class="px-3 py-2.5 text-center">Approved Hours</th>
+              </tr>
+            </thead>
+            <tbody id="trans-logs-body" class="divide-y divide-slate-100">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 pt-8 mt-4 border-t text-xs">
+          <div>
+            <div class="border-t border-slate-400 pt-2 font-bold text-slate-800">Student Volunteer Signature</div>
+            <div class="text-[10px] text-slate-500">I hereby verify the service records stated above.</div>
+          </div>
+          <div>
+            <div class="border-t border-slate-400 pt-2 font-bold text-slate-800">Mr. Sachin Kokane (Program Officer)</div>
+            <div class="text-[10px] text-slate-500">NSS Unit, AISSMS IOIT Pune Seal & Signature</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: REAL AUTH (LOGIN & STUDENT REGISTRATION) ================= -->
+  <div id="modal-auth" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+      
+      <!-- Top banner -->
+      <div class="bg-nss-card-header px-6 py-4 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg">AISSMS IOIT NSS Portal</h3>
+          <p class="text-xs text-slate-300">National Service Scheme • Student & Officer Sign-In</p>
+        </div>
+        <button onclick="App.closeModals()" class="text-slate-300 hover:text-white p-1">✕</button>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="flex border-b border-slate-200 bg-slate-50 text-xs font-bold">
+        <button id="auth-tab-login" onclick="App.switchAuthTab('login')" class="w-1/2 py-2.5 text-center border-b-2 border-nss-navy text-nss-navy bg-white">
+          Sign In
+        </button>
+        <button id="auth-tab-register" onclick="App.switchAuthTab('register')" class="w-1/2 py-2.5 text-center text-slate-500 hover:text-slate-800">
+          New Student Sign-Up
+        </button>
+      </div>
+
+      <!-- FORM 1: SIGN IN -->
+      <form id="form-auth-login" onsubmit="App.handleLoginSubmit(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Student Roll ID or Email *</label>
+          <input type="text" id="login-identifier" required placeholder="e.g. IOIT-IT-2024-045 or sachin.kokane@aissmsioit.org"
+                 class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Password / Security PIN *</label>
+          <input type="password" id="login-password" required placeholder="Enter password (default: admin123 or student123)"
+                 class="w-full border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+        </div>
+
+        <button type="submit" class="w-full bg-nss-navy hover:bg-nss-navyLight text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition">
+          Sign In to Portal
+        </button>
+
+        <!-- Quick Credentials Hint / 1-Click Fill -->
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-slate-700 space-y-1.5">
+          <p class="font-bold text-nss-navy">Quick Login Shortcuts:</p>
+          <div class="flex gap-2">
+            <button type="button" onclick="App.fillLogin('sachin.kokane@aissmsioit.org', 'admin123')" class="px-2 py-1 rounded bg-white border border-blue-300 text-[11px] font-semibold text-blue-900 hover:bg-blue-100">
+              Mr. Sachin Kokane (Officer)
+            </button>
+            <button type="button" onclick="App.fillLogin('tanvi.d@aissmsioit.org', 'student123')" class="px-2 py-1 rounded bg-white border border-blue-300 text-[11px] font-semibold text-emerald-900 hover:bg-emerald-100">
+              Tanvi (Student)
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- FORM 2: NEW STUDENT REGISTRATION -->
+      <form id="form-auth-register" onsubmit="App.handleStudentSelfRegister(event)" class="hidden p-6 space-y-3 max-h-[70vh] overflow-y-auto">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Full Name *</label>
+          <input type="text" id="reg-auth-name" required placeholder="e.g. Shruti Deshmukh"
+                 class="w-full border border-slate-300 rounded-lg p-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Roll / PRN ID *</label>
+            <input type="text" id="reg-auth-roll" required placeholder="IOIT-CS-2024-055"
+                   class="w-full border border-slate-300 rounded-lg p-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Contact Phone *</label>
+            <input type="tel" id="reg-auth-phone" required placeholder="+91 98000 00000"
+                   class="w-full border border-slate-300 rounded-lg p-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">College Email *</label>
+          <input type="email" id="reg-auth-email" required placeholder="student.name@aissmsioit.org"
+                 class="w-full border border-slate-300 rounded-lg p-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">AISSMS IOIT Department *</label>
+          <select id="reg-auth-dept" required class="w-full border border-slate-300 rounded-lg p-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+            <option value="Computer Engineering">Computer Engineering</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="AI & Data Science">Artificial Intelligence & Data Science</option>
+            <option value="Electronics & Telecom">Electronics & Telecommunication</option>
+            <option value="Electrical Engineering">Electrical Engineering</option>
+            <option value="Instrumentation Engineering">Instrumentation Engineering</option>
+            <option value="First Year Engineering">First Year Engineering (FE)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Batch / Year *</label>
+            <input type="text" id="reg-auth-batch" required placeholder="2nd Year (2024-28)" value="2nd Year (2024-28)"
+                   class="w-full border border-slate-300 rounded-lg p-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Blood Group</label>
+            <select id="reg-auth-blood" class="w-full border border-slate-300 rounded-lg p-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+              <option value="O+">O+</option>
+              <option value="A+">A+</option>
+              <option value="B+">B+</option>
+              <option value="AB+">AB+</option>
+              <option value="O-">O-</option>
+              <option value="A-">A-</option>
+              <option value="B-">B-</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Create Password *</label>
+          <input type="password" id="reg-auth-password" required placeholder="Choose a secure password"
+                 class="w-full border border-slate-300 rounded-lg p-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+        </div>
+
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition">
+          Create Volunteer Account
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ABOUT AISSMS IOIT & NSS CELL DETAILS ================= -->
+  <div id="modal-college-details" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200 my-8 max-h-[92vh] flex flex-col">
+      
+      <!-- Modal Header -->
+      <div class="bg-nss-gradient px-6 py-4 text-white flex items-center justify-between flex-shrink-0 border-b-2 border-amber-500">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 bg-white rounded-full p-1 border-2 border-amber-400 flex items-center justify-center flex-shrink-0">
+            <img src="/images/aissms_logo.svg" alt="AISSMS" class="w-full h-full object-contain" onerror="this.src='/images/aissms_logo.png'">
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base sm:text-lg text-white font-serif tracking-wide">AISSMS IOIT • NSS Cell Information</h3>
+            <p class="text-xs text-amber-300">Institutional Profile & National Service Scheme Guidelines</p>
+          </div>
+        </div>
+        <button onclick="App.closeModals()" class="text-slate-300 hover:text-white p-1 text-xl font-bold">✕</button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-6 overflow-y-auto space-y-6 text-slate-700 text-xs sm:text-sm">
+        
+        <!-- Institutional Profile Card -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+          <div class="flex flex-col sm:flex-row items-center sm:items-start space-y-3 sm:space-y-0 sm:space-x-4 mb-4 pb-4 border-b border-slate-200">
+            <img src="/images/aissms_logo.svg" alt="AISSMS Crest" class="w-16 h-16 object-contain flex-shrink-0" onerror="this.src='/images/aissms_logo.png'">
+            <div class="text-center sm:text-left">
+              <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-blue-900 rounded-full mb-1">
+                NAAC 'A+' Grade • SPPU Affiliated
+              </span>
+              <h4 class="text-base sm:text-lg font-black text-nss-navy uppercase font-serif">
+                All India Shri Shivaji Memorial Society's<br>Institute of Information Technology (AISSMS IOIT)
+              </h4>
+              <p class="text-xs text-slate-500 font-mono mt-0.5">DTE Code: 6282 | SPPU Affiliation Code: CEGP013860</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <span class="font-bold text-slate-500 uppercase tracking-wider text-[10px] block">Campus Address</span>
+              <span class="font-semibold text-slate-800">Kennedy Road, Near R.T.O., Pune - 411001, Maharashtra, India</span>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <span class="font-bold text-slate-500 uppercase tracking-wider text-[10px] block">Affiliation & Approvals</span>
+              <span class="font-semibold text-slate-800">Savitribai Phule Pune University (SPPU) | Approved by AICTE, New Delhi</span>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <span class="font-bold text-slate-500 uppercase tracking-wider text-[10px] block">Principal</span>
+              <span class="font-semibold text-slate-800">Dr. P. B. Mane (M.E., Ph.D.) • principal@aissmsioit.org</span>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <span class="font-bold text-slate-500 uppercase tracking-wider text-[10px] block">Official Website & Contact</span>
+              <span class="font-semibold text-slate-800"><a href="https://aissmsioit.org" target="_blank" class="text-nss-navy underline hover:text-blue-800">www.aissmsioit.org</a> | +91 20 2605 7983</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- NSS Cell & Program Officer Card -->
+        <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-5">
+          <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-blue-200">
+            <img src="/images/nss_logo.svg" alt="NSS Konark Wheel" class="w-12 h-12 object-contain flex-shrink-0" onerror="this.src='/images/nss_logo.png'">
+            <div>
+              <div class="flex items-center space-x-2">
+                <h4 class="text-base font-bold text-nss-navy">NSS Cell • Unit A-01 (SPPU Board)</h4>
+                <span class="bg-red-100 text-red-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Active Unit</span>
+              </div>
+              <p class="text-xs text-slate-600 font-serif italic">Motto: "NOT ME BUT YOU" (न मे परस्मै)</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mb-4">
+            <div class="bg-white p-3 rounded-lg border border-blue-100">
+              <span class="font-bold text-blue-900 uppercase tracking-wider text-[10px] block">NSS Program Officer</span>
+              <span class="font-bold text-slate-900 text-sm">Mr. Sachin Kokane</span>
+              <p class="text-slate-600 text-[11px] mt-0.5">Faculty Coordinator, AISSMS IOIT NSS Cell</p>
+              <p class="text-slate-500 text-[11px] font-mono mt-1">📧 sachin.kokane@aissmsioit.org</p>
+              <p class="text-slate-500 text-[11px] font-mono">📞 +91 98220 12345</p>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-blue-100">
+              <span class="font-bold text-blue-900 uppercase tracking-wider text-[10px] block">Statutory 120-Hours Rule</span>
+              <span class="font-bold text-slate-900">Annual Requirement for Credit</span>
+              <p class="text-slate-600 text-[11px] mt-1 leading-relaxed">
+                Volunteers must complete <strong>120 hours</strong> of community work annually, covering regular cleanliness drives, blood donation, awareness rallies, and the mandatory <strong>7-Day Rural Camp</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Symbolism Note -->
+          <div class="bg-white p-3.5 rounded-lg border border-blue-100 text-[11px] text-slate-600 space-y-1">
+            <p><strong>🏛️ Emblem Symbolism:</strong> The NSS badge is based on the giant <strong>Konark Sun Temple Rath Wheel</strong> in Odisha. The 24 spokes represent 24 hours of day-and-night selfless dedication to community welfare.</p>
+            <p><strong>🎨 Colors:</strong> <strong>Navy Blue</strong> signifies the boundless cosmos; <strong>Red</strong> signifies youthful courage, passion, and vitality of NSS volunteers.</p>
+          </div>
+        </div>
+
+        <!-- Logo Customization Guide (For Admin / Users) -->
+        <div class="bg-amber-50/70 border border-amber-300 rounded-xl p-5">
+          <div class="flex items-center space-x-2 text-amber-900 font-bold mb-2">
+            <span>🖼️</span>
+            <span>How to Change or Update NSS & College Logos</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed mb-3">
+            You can customize or swap the logos at any time simply by placing your desired image file in the project directory:
+          </p>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+            <div class="bg-white p-3 rounded-lg border border-amber-200">
+              <span class="font-bold text-amber-900 block font-sans text-[11px]">NSS Logo Path:</span>
+              <code class="text-[11px] text-slate-800 bg-slate-100 px-1 py-0.5 rounded block mt-1 break-all">public/images/nss_logo.svg</code>
+              <p class="font-sans text-[10px] text-slate-500 mt-1">Or drop <code class="text-slate-700">nss_logo.png</code> in the same folder to replace the Konark wheel.</p>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-amber-200">
+              <span class="font-bold text-amber-900 block font-sans text-[11px]">AISSMS College Logo Path:</span>
+              <code class="text-[11px] text-slate-800 bg-slate-100 px-1 py-0.5 rounded block mt-1 break-all">public/images/aissms_logo.svg</code>
+              <p class="font-sans text-[10px] text-slate-500 mt-1">Or drop <code class="text-slate-700">aissms_logo.png</code> in the same folder to replace the college crest.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-slate-100 px-6 py-3 border-t border-slate-200 flex justify-end">
+        <button onclick="App.closeModals()" class="bg-nss-navy hover:bg-blue-900 text-white font-bold px-5 py-2 rounded-xl text-xs transition shadow">
+          Close Window
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Client-side Application Logic -->
+  <script src="/js/app.js"></script>
+</body>
+</html>
